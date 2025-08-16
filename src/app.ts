@@ -29,8 +29,8 @@ export default class Nammour {
   private fetch = (req: Request): Response | Promise<Response> => {
     console.log("[Nammour] fetch");
     const url = new URL(req.url);
-    const handler = this.router.match(req.method as Method, url);
-    if (!handler) return new Response("Not Found", { status: 404 });
-    return handler(req);
+    const matched = this.router.match(req.method as Method, url);
+    if (!matched) return new Response("Not Found\n", { status: 404 });
+    return matched.handler(req, matched.params);
   };
 }

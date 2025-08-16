@@ -1,2 +1,6 @@
 export type Method = "GET";
-export type Handler = (req: Request) => Response | Promise<Response>;
+export type Params = Record<string, string>;
+export type Handler = (
+  req: Request,
+  params: Params
+) => Response | Promise<Response>;
